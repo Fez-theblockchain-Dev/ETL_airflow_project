@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-etl"
+version = "1.0.0"
+description = "Batch ETL pipeline for crypto market data: Coinbase API -> Postgres warehouse, orchestrated by Apache Airflow, visualized in Streamlit."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.0",
+    "psycopg[binary]>=3.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "dashboard", "tests"]
+markers = [
+    "integration: needs a running Postgres (set WAREHOUSE_DSN)",
+    "airflow: needs apache-airflow installed",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4"]
+ignore = ["UP017"]  # timezone.utc reads clearly; no need for the datetime.UTC alias
+
+[tool.ruff.lint.isort]
+known-first-party = ["crypto_etl"]

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment / secrets
+.env
+
+# Airflow
+logs/
+airflow.db
+standalone_admin_password.txt
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Personal assistant instructions (not part of the project)
+CLAUDE.md

@@ -1,0 +1,9 @@
+run_id,check_name,severity,description,failing_rows,passed,checked_at
+manual__2026-12-17T02:19:14.771705+00:00,expected_assets_present,error,Every configured asset has rows in staging,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,freshness,error,Newest candle per asset is at most 2 days old,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,marts_row_parity,error,fct_daily_metrics has exactly one row per staging row,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,no_incomplete_days,error,No candle for a day that has not closed yet,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,ohlc_consistent,error,"low <= open, close <= high",0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,prices_positive,error,Open/high/low/close are strictly positive,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,date_continuity,warn,No missing days inside each asset's history,0,True,2026-12-17 02:19:21.649516+00:00
+manual__2026-12-17T02:19:14.771705+00:00,extreme_daily_moves,warn,Daily moves above 50% (possible bad tick),0,True,2026-12-17 02:19:21.649516+00:00

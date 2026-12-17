@@ -1,0 +1,5 @@
+# Extra packages for the Airflow image, installed against Airflow's constraints file
+# so nothing in Airflow's own dependency tree is upgraded by accident.
+psycopg[binary]>=3.2
+pandas>=2.2
+requests>=2.31
